@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="stone">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tushar Singh — Full-Stack MERN Developer</title>
+  <meta name="description" content="Tushar Singh, Full-Stack MERN Developer based in Lucknow, India. Building fast, scalable web applications with MongoDB, Express.js, React.js, and Node.js.">
+  <meta name="theme-color" content="#ECEAE2">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tushar Singh — Full-Stack MERN Developer">
+  <meta property="og:description" content="Full-Stack MERN Developer in Lucknow. Interactive portfolio with live demos, system architecture traces, and downloadable resume.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tushar Singh — Full-Stack MERN Developer">
+  <meta name="twitter:description" content="Full-Stack MERN Developer in Lucknow. Interactive portfolio with live demos and downloadable resume.">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ts-theme');
+        if (saved === 'light') saved = 'stone';
+        if (saved === 'dark') saved = 'carbon';
+        if (saved && ['stone', 'carbon', 'midnight', 'forest', 'sand'].indexOf(saved) !== -1) {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+      var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (mq.matches && !/[?&]motion=1/.test(location.search)) {
+        document.documentElement.classList.add('reduced-motion');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-top"></div>
+    <div class="preloader-bottom"></div>
+    <div class="preloader-core">
+      <div class="preloader-meta"><span>TS // PORTFOLIO</span><span>LUCKNOW, IN</span></div>
+      <div class="preloader-count" id="preloaderCount">000</div>
+      <div class="preloader-bar"><span id="preloaderFill"></span></div>
+    </div>
+  </div>
+
+  <div class="theme-wipe" id="themeWipe" aria-hidden="true"></div>
+  <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span id="cursorLabel"></span></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#hero" data-cursor="TOP">
+        <span class="brand-mark" aria-hidden="true">TS</span>
+        <span class="brand-text">Tushar Singh</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#about" data-nav="about" data-scramble-hover>About</a>
+        <a href="#stack" data-nav="stack" data-scramble-hover>Architecture</a>
+        <a href="#work" data-nav="work" data-scramble-hover>Work</a>
+        <a href="#background" data-nav="background" data-scramble-hover>Background</a>
+        <a href="#contact" data-nav="contact" data-scramble-hover>Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="resume-trigger" id="openResumeBtn" type="button" data-cursor="CV">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          <span>Resume</span>
+        </button>
+
+        <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Open command palette" data-cursor="CMD">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="hide-sm">Menu</span>
+          <kbd id="cmdKeyHint">⌘K</kbd>
+        </button>
+
+        <button class="sound-toggle" id="soundToggle" type="button" aria-label="Toggle UI sound effects" aria-pressed="false" data-cursor="SFX">
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="sound-lbl">SFX</span>
+        </button>
+
+        <div class="theme-picker" role="group" aria-label="Choose color theme">
+          <button class="theme-swatch is-active" type="button" data-set-theme="stone" title="Stone Paper" aria-label="Stone Paper theme" data-cursor="STONE"></button>
+          <button class="theme-swatch" type="button" data-set-theme="carbon" title="Dark Carbon" aria-label="Dark Carbon theme" data-cursor="CARBON"></button>
+          <button class="theme-swatch" type="button" data-set-theme="midnight" title="Midnight Slate" aria-label="Midnight Slate theme" data-cursor="SLATE"></button>
+          <button class="theme-swatch" type="button" data-set-theme="forest" title="Forest Pine" aria-label="Forest Pine theme" data-cursor="FOREST"></button>
+          <button class="theme-swatch" type="button" data-set-theme="sand" title="Warm Sand" aria-label="Warm Sand theme" data-cursor="SAND"></button>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#about">01 / About</a>
+      <a href="#stack">02 / Architecture &amp; Stack</a>
+      <a href="#work">03 / Interactive Work</a>
+      <a href="#background">04 / Background</a>
+      <a href="#contact">05 / Contact</a>
+      <a href="assets/Tushar_Singh_Resume.pdf" download="Tushar_Singh_Resume.pdf">Download Resume (PDF) ↓</a>
+    </div>
+  </header>
+
+  <aside class="section-rail" id="sectionRail" aria-label="Section progress">
+    <a href="#hero" data-rail="hero" class="is-active"><span>00</span></a>
+    <a href="#about" data-rail="about"><span>01</span></a>
+    <a href="#stack" data-rail="stack"><span>02</span></a>
+    <a href="#work" data-rail="work"><span>03</span></a>
+    <a href="#background" data-rail="background"><span>04</span></a>
+    <a href="#contact" data-rail="contact"><span>05</span></a>
+  </aside>
+
+  <main id="main">
+    <section class="hero" id="hero">
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+
+      <div class="wrap hero-layout">
+        <div class="hero-telemetry">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to Full-Stack Roles</span>
+          </div>
+          <div class="telemetry-meta">
+            <span>LUCKNOW, IN</span>
+            <span class="sep">/</span>
+            <span id="liveClock">--:--:-- IST</span>
+            <span class="sep hide-sm">/</span>
+            <span class="hide-sm" id="cursorCoords">X:000 Y:000</span>
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <p class="hero-kicker reveal">Full-Stack Web Developer &mdash; MERN Architecture</p>
+          <h1 class="hero-title" id="heroTitle" aria-label="Tushar Singh">
+            <span class="title-line" data-split>TUSHAR</span>
+            <span class="title-line title-line-offset" data-split>SINGH<span class="title-accent">.</span></span>
+          </h1>
+
+          <div class="hero-subgrid">
+            <p class="hero-lead reveal" style="--delay: 120ms">
+              I engineer <em>fast, resilient</em> web applications with MongoDB, Express, React, and Node.js &mdash; pairing clean backend architecture with interfaces that feel alive.
+            </p>
+            <div class="hero-cta-group reveal" style="--delay: 200ms">
+              <a class="btn btn-primary magnetic" href="#work" data-cursor="PLAY">
+                <span>Explore Live Demos</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+              <a class="btn btn-ghost magnetic" href="assets/Tushar_Singh_Resume.pdf" download="Tushar_Singh_Resume.pdf" data-cursor="PDF">
+                <span>Download CV</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-footer">
+          <div class="canvas-controls" role="group" aria-label="Background physics mode">
+            <span class="ctrl-label">FIELD PHYSICS:</span>
+            <button class="ctrl-chip is-active" type="button" data-field-mode="repel">Repel</button>
+            <button class="ctrl-chip" type="button" data-field-mode="attract">Gravity</button>
+            <button class="ctrl-chip" type="button" data-field-mode="wave">Wave</button>
+            <span class="ctrl-hint hide-sm">Click anywhere to pulse</span>
+          </div>
+
+          <a class="scroll-indicator" href="#about" data-cursor="DOWN">
+            <span>Scroll</span>
+            <span class="scroll-line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <div class="marquee-group">
+          <span>React.js</span><i class="dot"></i>
+          <span>Node.js</span><i class="dot"></i>
+          <span>Express.js</span><i class="dot"></i>
+          <span>MongoDB</span><i class="dot"></i>
+          <span>Socket.IO</span><i class="dot"></i>
+          <span>REST APIs</span><i class="dot"></i>
+          <span>JWT Auth</span><i class="dot"></i>
+          <span>Tailwind CSS</span><i class="dot"></i>
+          <span>Cloudinary</span><i class="dot"></i>
+          <span>Vercel</span><i class="dot"></i>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-num" data-scramble>01 / PROFILE</span>
+          <h2 class="sec-title reveal">Engineering clarity, <em>end to end.</em></h2>
+          <p class="sec-side reveal">BCA Candidate (2023–2026) · Lucknow</p>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p class="about-lede reveal">
+              I'm a Full-Stack MERN Developer focused on turning ideas into dependable, scalable web applications &mdash; from designing RESTful APIs and real-time Socket.IO channels to crafting responsive React interfaces.
+            </p>
+            <p class="about-body reveal" style="--delay: 80ms">
+              Comfortable shipping inside Agile, Git-driven workflows and deploying production builds on Vercel. I care about readable codebases, fast load times, and software that teams can maintain without friction.
+            </p>
+
+            <div class="metric-strip reveal" style="--delay: 140ms">
+              <div class="metric-card" data-spotlight>
+                <span class="metric-val" data-count="18">0</span>
+                <span class="metric-lbl">Core Technologies</span>
+              </div>
+              <div class="metric-card" data-spotlight>
+                <span class="metric-val" data-count="3">0</span>
+                <span class="metric-lbl">Full-Stack &amp; API Builds</span>
+              </div>
+              <div class="metric-card" data-spotlight>
+                <span class="metric-val">2026</span>
+                <span class="metric-lbl">BCA Graduation</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="terminal-shell reveal" style="--delay: 120ms" id="terminalShell">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="terminal-title">tushar@lucknow: ~/portfolio</span>
+              <span class="terminal-badge">INTERACTIVE</span>
+            </div>
+            <div class="terminal-output" id="terminalOutput" aria-live="polite">
+              <div class="t-line t-muted">Welcome to Tushar's shell. Type <span class="t-accent">help</span> or pick a command below.</div>
+            </div>
+            <div class="terminal-quick" aria-label="Quick terminal commands">
+              <button type="button" data-cmd="whoami">whoami</button>
+              <button type="button" data-cmd="stack">stack</button>
+              <button type="button" data-cmd="projects">projects</button>
+              <button type="button" data-cmd="resume">resume</button>
+              <button type="button" data-cmd="whatsapp">whatsapp</button>
+              <button type="button" data-cmd="clear">clear</button>
+            </div>
+            <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+              <label for="terminalInput" class="t-prompt" aria-label="Terminal command input">$</label>
+              <input id="terminalInput" type="text" placeholder="Type a command (help, whoami, resume, whatsapp)..." spellcheck="false">
+              <button type="submit" class="t-run">Run</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="stack">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-num" data-scramble>02 / ARCHITECTURE &amp; STACK</span>
+          <h2 class="sec-title reveal">How I wire the <em>full stack.</em></h2>
+          <p class="sec-side reveal">Drag the 3D sphere or trace live API packets</p>
+        </header>
+
+        <div class="sphere-band reveal">
+          <div class="sphere-stage" id="sphereStage" data-cursor="DRAG">
+            <canvas id="skillSphere" aria-label="Interactive 3D MERN technology constellation"></canvas>
+            <div class="sphere-hud">
+              <span>3D TECH CONSTELLATION</span>
+              <span>DRAG TO ORBIT · CLICK NODE</span>
+            </div>
+          </div>
+          <div class="sphere-detail" id="sphereDetail">
+            <span class="readout-tag">LIVE NODE</span>
+            <h3 id="sphereNodeTitle">MERN Stack Core</h3>
+            <p id="sphereNodeDesc">Grab and spin the 3D constellation to orbit all 18 technologies in real-time depth perspective, or click any glowing node to inspect how I use it.</p>
+            <div class="sphere-quick-hint">
+              <span>3D Matrix Projection + Inertia</span>
+              <span>18 Verified Skills</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-playground reveal">
+          <div class="arch-controls" role="tablist" aria-label="Simulate backend request flows">
+            <button class="arch-tab is-active" type="button" data-flow="auth" role="tab" aria-selected="true">
+              <span class="method post">POST</span> /api/auth/login
+            </button>
+            <button class="arch-tab" type="button" data-flow="socket" role="tab" aria-selected="false">
+              <span class="method ws">WS</span> emit("message")
+            </button>
+            <button class="arch-tab" type="button" data-flow="recipe" role="tab" aria-selected="false">
+              <span class="method get">GET</span> /api/recipes/saved
+            </button>
+            <button class="arch-tab" type="button" data-flow="upload" role="tab" aria-selected="false">
+              <span class="method post">POST</span> /api/media/upload
+            </button>
+          </div>
+
+          <div class="arch-stage" id="archStage">
+            <div class="arch-nodes">
+              <div class="arch-node" data-node="client">
+                <span class="node-kicker">01 · CLIENT</span>
+                <strong>React.js UI</strong>
+                <span class="node-sub">Tailwind · Async Fetch</span>
+              </div>
+              <div class="arch-wire" data-wire="1"><span class="packet"></span></div>
+              <div class="arch-node" data-node="server">
+                <span class="node-kicker">02 · SERVER</span>
+                <strong>Node + Express</strong>
+                <span class="node-sub">REST · Middleware</span>
+              </div>
+              <div class="arch-wire" data-wire="2"><span class="packet"></span></div>
+              <div class="arch-node" data-node="security">
+                <span class="node-kicker">03 · LAYER</span>
+                <strong id="nodeSecurityTitle">JWT + Bcrypt</strong>
+                <span class="node-sub" id="nodeSecuritySub">Hash &amp; Token Verify</span>
+              </div>
+              <div class="arch-wire" data-wire="3"><span class="packet"></span></div>
+              <div class="arch-node" data-node="data">
+                <span class="node-kicker">04 · PERSIST / CLOUD</span>
+                <strong id="nodeDataTitle">MongoDB</strong>
+                <span class="node-sub" id="nodeDataSub">Mongoose Schema</span>
+              </div>
+            </div>
+
+            <div class="arch-inspector">
+              <div class="arch-log-head">
+                <span class="arch-status" id="archStatus">200 OK · 18ms</span>
+                <button class="arch-replay" id="archReplay" type="button">Replay Trace ↻</button>
+              </div>
+              <pre class="arch-code" id="archCode"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-matrix">
+          <div class="stack-col reveal" style="--delay: 0ms">
+            <h3>Front End</h3>
+            <div class="skill-tags">
+              <button type="button" class="skill-pill" data-skill="React.js" data-note="Component architecture, hooks, state management, and dynamic routing.">React.js</button>
+              <button type="button" class="skill-pill" data-skill="JavaScript" data-note="ES6+, async/await, DOM APIs, and event-driven UI logic.">JavaScript</button>
+              <button type="button" class="skill-pill" data-skill="HTML5" data-note="Semantic markup, accessibility, and structured documents.">HTML5</button>
+              <button type="button" class="skill-pill" data-skill="CSS3" data-note="Grid, Flexbox, fluid typography, and GPU-accelerated animations.">CSS3</button>
+              <button type="button" class="skill-pill" data-skill="Tailwind CSS" data-note="Rapid, consistent utility-first responsive design systems.">Tailwind CSS</button>
+              <button type="button" class="skill-pill" data-skill="Bootstrap" data-note="Structured responsive grids and quick UI prototyping.">Bootstrap</button>
+            </div>
+          </div>
+
+          <div class="stack-col reveal" style="--delay: 80ms">
+            <h3>Back End &amp; Data</h3>
+            <div class="skill-tags">
+              <button type="button" class="skill-pill" data-skill="Node.js" data-note="Non-blocking event-driven JavaScript runtime for APIs.">Node.js</button>
+              <button type="button" class="skill-pill" data-skill="Express.js" data-note="Modular routing, middleware pipelines, and error handling.">Express.js</button>
+              <button type="button" class="skill-pill" data-skill="MongoDB" data-note="Document database modeling for flexible, scalable apps.">MongoDB</button>
+              <button type="button" class="skill-pill" data-skill="Mongoose" data-note="Schema validation, indexing, and clean MongoDB queries.">Mongoose</button>
+              <button type="button" class="skill-pill" data-skill="Socket.IO" data-note="Low-latency bidirectional WebSockets for real-time chat.">Socket.IO</button>
+              <button type="button" class="skill-pill" data-skill="REST APIs" data-note="Predictable resource endpoints, status codes, and JSON contracts.">REST APIs</button>
+              <button type="button" class="skill-pill" data-skill="API Integration" data-note="Consuming third-party APIs like OpenWeatherMap cleanly.">API Integration</button>
+              <button type="button" class="skill-pill" data-skill="JWT" data-note="Stateless session tokens and protected route authorization.">JWT</button>
+              <button type="button" class="skill-pill" data-skill="Bcrypt" data-note="Salted password hashing for secure user credentials.">Bcrypt</button>
+            </div>
+          </div>
+
+          <div class="stack-col reveal" style="--delay: 160ms">
+            <h3>Tools &amp; Cloud</h3>
+            <div class="skill-tags">
+              <button type="button" class="skill-pill" data-skill="Git" data-note="Branching, rebasing, and collaborative version control.">Git</button>
+              <button type="button" class="skill-pill" data-skill="GitHub" data-note="Repositories, pull requests, and open-source hosting.">GitHub</button>
+              <button type="button" class="skill-pill" data-skill="Postman" data-note="API testing, automated collections, and auth debugging.">Postman</button>
+              <button type="button" class="skill-pill" data-skill="Cloudinary" data-note="Cloud media uploads, transformations, and CDN delivery.">Cloudinary</button>
+              <button type="button" class="skill-pill" data-skill="Nodemailer" data-note="Automated transactional email alerts and verification flows.">Nodemailer</button>
+              <button type="button" class="skill-pill" data-skill="Vercel" data-note="Zero-downtime frontend &amp; serverless production deployments.">Vercel</button>
+            </div>
+          </div>
+        </div>
+        <div class="skill-readout" id="skillReadout" aria-live="polite">
+          <span class="readout-tag">INSPECT</span>
+          <span id="skillReadoutText">Hover or click any technology above to see how I use it in production.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-num" data-scramble>03 / SELECTED WORK</span>
+          <h2 class="sec-title reveal">Try the builds, <em>right here.</em></h2>
+          <p class="sec-side reveal">Interactive demos + architectural case studies</p>
+        </header>
+
+        <div class="projects-stack">
+          <article class="project-showcase reveal" data-tilt data-spotlight>
+            <div class="project-info">
+              <div class="project-meta-top">
+                <span class="project-num">01</span>
+                <span class="project-type">Full-Stack MERN · Real-Time</span>
+              </div>
+              <h3 class="project-title">Social Media Application</h3>
+              <p class="project-desc">
+                A scalable MERN social platform featuring low-latency, bidirectional messaging via Socket.IO, JWT &amp; Bcrypt authentication, Cloudinary media uploads, and automated Nodemailer notifications.
+              </p>
+              <ul class="project-highlights">
+                <li>Real-time room messaging with typing presence &amp; instant delivery</li>
+                <li>Protected JWT routes with salted Bcrypt password hashing</li>
+                <li>Cloud media pipeline via Cloudinary + email alerts via Nodemailer</li>
+              </ul>
+              <div class="project-tags">
+                <span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>Socket.IO</span><span>JWT</span><span>Cloudinary</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="case-btn" data-case="social" data-cursor="READ">Read Case Study →</button>
+                <a class="link-btn" href="https://github.com/tushrx07" target="_blank" rel="noopener" data-cursor="CODE">
+                  GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="project-sandbox">
+              <div class="sandbox-chrome">
+                <span class="sandbox-label"><i class="live-dot"></i> Live Socket.IO Demo</span>
+                <span class="sandbox-ping" id="chatPing">14ms · connected</span>
+              </div>
+              <div class="chat-app">
+                <div class="chat-rooms" role="tablist" aria-label="Chat rooms">
+                  <button type="button" class="room-btn is-active" data-room="mern">#mern-dev</button>
+                  <button type="button" class="room-btn" data-room="general">#general</button>
+                  <button type="button" class="room-btn" data-room="lucknow">#lucknow</button>
+                </div>
+                <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
+                <div class="chat-typing" id="chatTyping" hidden>
+                  <span>Tushar is typing</span><i></i><i></i><i></i>
+                </div>
+                <form class="chat-form" id="chatForm" autocomplete="off">
+                  <input id="chatInput" type="text" placeholder="Send a real-time message..." maxlength="140" aria-label="Type a chat message">
+                  <button type="submit">Send</button>
+                </form>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-showcase reveal" data-tilt data-spotlight>
+            <div class="project-info">
+              <div class="project-meta-top">
+                <span class="project-num">02</span>
+                <span class="project-type">REST API · Async JavaScript</span>
+              </div>
+              <h3 class="project-title">Weather Application</h3>
+              <p class="project-desc">
+                A responsive real-time weather app powered by the OpenWeatherMap REST API. Uses asynchronous JavaScript and dynamic DOM updates to render live temperature, wind speed, and sunrise/sunset telemetry with zero page reloads.
+              </p>
+              <ul class="project-highlights">
+                <li>Zero-reload city lookup with dynamic metric &amp; imperial conversion</li>
+                <li>Live wind speed, humidity, and solar-cycle visualization</li>
+                <li>Responsive layout engineered with vanilla HTML5, CSS3 &amp; JS</li>
+              </ul>
+              <div class="project-tags">
+                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>OpenWeatherMap API</span><span>Async/Await</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="case-btn" data-case="weather" data-cursor="READ">Read Case Study →</button>
+                <a class="link-btn" href="https://github.com/tushrx07" target="_blank" rel="noopener" data-cursor="CODE">
+                  GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="project-sandbox">
+              <div class="sandbox-chrome">
+                <span class="sandbox-label"><i class="live-dot"></i> Interactive Weather Widget</span>
+                <button type="button" class="unit-toggle" id="unitToggle" aria-label="Switch temperature unit">°C / °F</button>
+              </div>
+              <div class="weather-app" id="weatherApp" data-cond="clear">
+                <div class="weather-cities" role="group" aria-label="Choose city">
+                  <button type="button" class="city-btn is-active" data-city="lucknow">Lucknow</button>
+                  <button type="button" class="city-btn" data-city="mumbai">Mumbai</button>
+                  <button type="button" class="city-btn" data-city="bengaluru">Bengaluru</button>
+                  <button type="button" class="city-btn" data-city="tokyo">Tokyo</button>
+                </div>
+
+                <div class="weather-hero">
+                  <div class="weather-visual" id="weatherVisual" aria-hidden="true">
+                    <div class="w-orb"></div>
+                    <div class="w-cloud"></div>
+                    <div class="w-rain"><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="weather-readout">
+                    <div class="w-temp" id="wTemp">24°C</div>
+                    <div class="w-cond" id="wCond">Clear Sky · Lucknow</div>
+                  </div>
+                </div>
+
+                <div class="weather-stats">
+                  <div class="w-stat"><span>Wind</span><strong id="wWind">11 km/h</strong></div>
+                  <div class="w-stat"><span>Humidity</span><strong id="wHumidity">42%</strong></div>
+                  <div class="w-stat"><span>Sunrise</span><strong id="wSunrise">06:48 AM</strong></div>
+                  <div class="w-stat"><span>Sunset</span><strong id="wSunset">05:19 PM</strong></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-showcase reveal" data-tilt data-spotlight>
+            <div class="project-info">
+              <div class="project-meta-top">
+                <span class="project-num">03</span>
+                <span class="project-type">Full-Stack MERN · CRUD + Auth</span>
+              </div>
+              <h3 class="project-title">Recipe Management App</h3>
+              <p class="project-desc">
+                A full-stack recipe platform with JWT &amp; Bcrypt authentication, persistent MongoDB favorites, RESTful APIs, and dynamic client-side routing for dedicated recipe views across desktop and mobile.
+              </p>
+              <ul class="project-highlights">
+                <li>Persistent bookmarking synced with user sessions</li>
+                <li>Dynamic client-side routing for detailed ingredient &amp; step pages</li>
+                <li>Clean Mongoose schema design with RESTful CRUD endpoints</li>
+              </ul>
+              <div class="project-tags">
+                <span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>Mongoose</span><span>JWT</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="case-btn" data-case="recipe" data-cursor="READ">Read Case Study →</button>
+                <a class="link-btn" href="https://github.com/tushrx07" target="_blank" rel="noopener" data-cursor="CODE">
+                  GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="project-sandbox">
+              <div class="sandbox-chrome">
+                <span class="sandbox-label"><i class="live-dot"></i> Interactive Recipe Explorer</span>
+                <span class="sandbox-ping" id="savedCount">1 saved</span>
+              </div>
+              <div class="recipe-app">
+                <div class="recipe-filters" role="group" aria-label="Filter recipes">
+                  <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+                  <button type="button" class="filter-btn" data-filter="quick">Quick &lt;25m</button>
+                  <button type="button" class="filter-btn" data-filter="saved">Favorites ★</button>
+                </div>
+                <div class="recipe-list" id="recipeList"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section section-alt" id="background">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-num" data-scramble>04 / BACKGROUND</span>
+          <h2 class="sec-title reveal">Education &amp; <em>credentials.</em></h2>
+          <p class="sec-side reveal">Academic foundation &amp; hands-on training</p>
+        </header>
+
+        <div class="bg-columns">
+          <div class="bg-col">
+            <h3 class="col-label">Education</h3>
+            <ol class="ledger">
+              <li class="reveal">
+                <span class="ledger-date">2023 — 2026</span>
+                <div class="ledger-body">
+                  <strong>Bachelor of Computer Applications (BCA)</strong>
+                  <span>Maharishi University of Information and Technology, Lucknow</span>
+                </div>
+              </li>
+              <li class="reveal" style="--delay: 80ms">
+                <span class="ledger-date">2022 — 2023</span>
+                <div class="ledger-body">
+                  <strong>Class XII · 82.3%</strong>
+                  <span>Bal Nikunj Inter College, Lucknow</span>
+                </div>
+              </li>
+              <li class="reveal" style="--delay: 140ms">
+                <span class="ledger-date">Languages</span>
+                <div class="ledger-body">
+                  <strong>English &amp; Hindi</strong>
+                  <span>Fluent in technical, collaborative &amp; client communication</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="bg-col">
+            <h3 class="col-label">Certifications</h3>
+            <ol class="ledger">
+              <li class="reveal">
+                <span class="cert-pill is-done">Certified</span>
+                <div class="ledger-body">
+                  <strong>Full-Stack Development (MERN)</strong>
+                  <span>Hanumant Technology, Lucknow</span>
+                </div>
+              </li>
+              <li class="reveal" style="--delay: 80ms">
+                <span class="cert-pill">In Progress</span>
+                <div class="ledger-body">
+                  <strong>Prompt Engineering</strong>
+                  <span>Udemy</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <canvas class="contact-canvas" id="contactCanvas" aria-hidden="true"></canvas>
+      <div class="wrap contact-inner">
+        <header class="sec-head">
+          <span class="sec-num" data-scramble>05 / CONTACT</span>
+          <h2 class="sec-title reveal">Let's build something <em>remarkable.</em></h2>
+          <p class="sec-side reveal">Lucknow, IST · Open to full-stack roles</p>
+        </header>
+
+        <div class="contact-hero-wrap">
+          <div class="contact-hero reveal">
+            <span class="contact-kicker">DIRECT LINE · TYPICAL REPLY UNDER 24H</span>
+            <a class="contact-email magnetic" href="mailto:tushrrxx@gmail.com" data-cursor="EMAIL" data-scramble-hover>
+              tushrrxx@gmail.com
+            </a>
+            <div class="contact-copy-row">
+              <button type="button" class="btn btn-accent magnetic" id="waDirectBtn" data-cursor="CHAT">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>Chat on WhatsApp</span>
+              </button>
+              <button type="button" class="btn btn-primary magnetic" data-copy="tushrrxx@gmail.com" data-copy-label="Email copied to clipboard">
+                Copy Email
+              </button>
+              <a class="btn btn-ghost magnetic" href="assets/Tushar_Singh_Resume.pdf" download="Tushar_Singh_Resume.pdf" data-cursor="PDF">
+                Download Resume ↓
+              </a>
+            </div>
+          </div>
+
+          <a class="kinetic-seal magnetic" id="kineticSeal" href="mailto:tushrrxx@gmail.com" aria-label="Send email to Tushar Singh" data-cursor="HIRE">
+            <svg viewBox="0 0 140 140" class="seal-svg" id="sealSvg" aria-hidden="true">
+              <defs>
+                <path id="sealCircle" d="M 70, 70 m -50, 0 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0"/>
+              </defs>
+              <text><textPath href="#sealCircle" startOffset="0%">OPEN TO WORK · FULL-STACK MERN · LUCKNOW · </textPath></text>
+            </svg>
+            <span class="seal-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="contact-layout">
+          <form class="contact-form reveal" id="contactForm" data-spotlight>
+            <div class="form-head">
+              <span class="sec-num">DISPATCH</span>
+              <h3>Start a conversation</h3>
+              <p>Write a quick note and send it straight to my WhatsApp or inbox.</p>
+            </div>
+            <div class="form-row">
+              <label class="field">
+                <span>Your Name</span>
+                <input id="cfName" name="name" type="text" placeholder="e.g. Aarav Verma" required>
+                <i class="field-line" aria-hidden="true"></i>
+              </label>
+              <label class="field">
+                <span>Email Address</span>
+                <input id="cfEmail" name="email" type="email" placeholder="you@company.com" required>
+                <i class="field-line" aria-hidden="true"></i>
+              </label>
+            </div>
+            <label class="field">
+              <span>Message</span>
+              <textarea id="cfMessage" name="message" rows="3" placeholder="Tell me about the role, project, or timeline..." required></textarea>
+              <i class="field-line" aria-hidden="true"></i>
+            </label>
+            <div class="form-actions">
+              <button type="button" class="btn btn-accent magnetic" id="cfWhatsappBtn" data-cursor="CHAT">Send via WhatsApp ↗</button>
+              <button type="submit" class="btn btn-primary magnetic" data-cursor="SEND">Send via Email</button>
+            </div>
+          </form>
+
+          <div class="contact-ledger reveal" style="--delay: 90ms">
+            <div class="contact-ledger-head">
+              <span class="sec-num">DIRECT CHANNELS</span>
+              <span>04 ACTIVE LINKS</span>
+            </div>
+            <a class="contact-row" href="#contact" id="waCardLink" data-cursor="CHAT">
+              <span class="cr-idx">01</span>
+              <div class="cr-main">
+                <strong>WhatsApp</strong>
+                <span>+91 81123 60944 · Instant direct chat</span>
+              </div>
+              <span class="cr-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-row" href="tel:+918112360944" data-cursor="CALL">
+              <span class="cr-idx">02</span>
+              <div class="cr-main">
+                <strong>Phone</strong>
+                <span>+91 81123 60944 · Lucknow, IST</span>
+              </div>
+              <span class="cr-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-row" href="https://www.linkedin.com/in/tushar-singh-lucknow" target="_blank" rel="noopener" data-cursor="LINKEDIN">
+              <span class="cr-idx">03</span>
+              <div class="cr-main">
+                <strong>LinkedIn</strong>
+                <span>linkedin.com/in/tushar-singh-lucknow</span>
+              </div>
+              <span class="cr-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-row" href="https://github.com/tushrx07" target="_blank" rel="noopener" data-cursor="GITHUB">
+              <span class="cr-idx">04</span>
+              <div class="cr-main">
+                <strong>GitHub</strong>
+                <span>github.com/tushrx07</span>
+              </div>
+              <span class="cr-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; <span id="footerYear">2026</span> Tushar Singh</span>
+      <span>Lucknow, India · Press <kbd>⌘K</kbd> anytime</span>
+      <a class="back-top" href="#hero" data-cursor="TOP">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Case Study Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="caseBackdrop" hidden>
+    <aside class="slide-drawer" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+      <div class="drawer-head">
+        <div>
+          <span class="sec-num" id="caseTag">CASE STUDY</span>
+          <h3 id="caseTitle">Project Title</h3>
+        </div>
+        <button type="button" class="drawer-close" id="closeCaseBtn" aria-label="Close case study">✕</button>
+      </div>
+      <div class="drawer-body" id="caseBody"></div>
+    </aside>
+  </div>
+
+  <!-- Resume Preview & Download Drawer -->
+  <div class="drawer-backdrop" id="resumeBackdrop" hidden>
+    <aside class="slide-drawer slide-drawer-wide" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+      <div class="drawer-head">
+        <div>
+          <span class="sec-num">CURRICULUM VITAE · PDF</span>
+          <h3 id="resumeTitle">Tushar Singh — Resume</h3>
+        </div>
+        <div class="drawer-head-actions">
+          <a class="btn btn-primary btn-sm" href="assets/Tushar_Singh_Resume.pdf" download="Tushar_Singh_Resume.pdf">Download PDF ↓</a>
+          <button type="button" class="drawer-close" id="closeResumeBtn" aria-label="Close resume viewer">✕</button>
+        </div>
+      </div>
+      <div class="drawer-body resume-body">
+        <iframe class="resume-frame" src="assets/Tushar_Singh_Resume.pdf#view=FitH" title="Tushar Singh Resume PDF"></iframe>
+        <p class="resume-fallback">
+          PDF preview not loading in this browser? <a href="assets/Tushar_Singh_Resume.pdf" target="_blank" rel="noopener">Open in a new tab</a> or download directly above.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Command Palette -->
+  <div class="cmd-backdrop" id="cmdBackdrop" hidden>
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="cmd-head">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmdInput" type="text" placeholder="Jump to section, open resume, WhatsApp, or switch theme..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <ul class="cmd-list" id="cmdList" role="listbox"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
