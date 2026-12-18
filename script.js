@@ -23,6 +23,7 @@
   var soundEnabled = false;
   var audioCtx = null;
   var soundBtn = document.getElementById('soundToggle');
+  var mobileSoundBtn = document.getElementById('mobileSoundToggle');
 
   function playTone(freq, duration, type, vol) {
     if (!soundEnabled) return;
@@ -51,15 +52,23 @@
   function sfxChime() { playTone(660, 0.09, 'sine', 0.04); setTimeout(function () { playTone(880, 0.11, 'sine', 0.03); }, 55); }
   function sfxPulse() { playTone(210, 0.14, 'sine', 0.05); }
 
-  if (soundBtn) {
-    soundBtn.addEventListener('click', function () {
-      soundEnabled = !soundEnabled;
+  function toggleSoundEffects() {
+    soundEnabled = !soundEnabled;
+    if (soundBtn) {
       soundBtn.classList.toggle('is-on', soundEnabled);
       soundBtn.setAttribute('aria-pressed', String(soundEnabled));
-      if (soundEnabled) { sfxChime(); showToast('Tactile SFX enabled'); }
-      else showToast('Tactile SFX muted');
-    });
+    }
+    if (mobileSoundBtn) {
+      mobileSoundBtn.classList.toggle('is-on', soundEnabled);
+      mobileSoundBtn.setAttribute('aria-pressed', String(soundEnabled));
+      mobileSoundBtn.textContent = soundEnabled ? 'SFX: On' : 'SFX: Off';
+    }
+    if (soundEnabled) { sfxChime(); showToast('Tactile SFX enabled'); }
+    else showToast('Tactile SFX muted');
   }
+
+  if (soundBtn) soundBtn.addEventListener('click', toggleSoundEffects);
+  if (mobileSoundBtn) mobileSoundBtn.addEventListener('click', toggleSoundEffects);
 
   /* toast */
   var toastEl = document.getElementById('toast');
@@ -101,31 +110,31 @@
   var THEME_ORDER = ['stone', 'carbon', 'midnight', 'forest', 'sand'];
   var THEME_PALETTES = {
     stone: {
-      label: 'Stone Paper',
+      label: 'Stone Paper', bg: '#ECEAE2',
       ink: '#121210', accent: '#E63B1F', muted: '#6C685E',
       dot: 'rgba(18, 18, 16, 0.19)', line: 'rgba(18, 18, 16, 0.055)', wire: 'rgba(18, 18, 16, 0.09)',
       wave: 'rgba(18, 18, 16, 0.075)', waveAccent: 'rgba(230, 59, 31, 0.28)'
     },
     carbon: {
-      label: 'Dark Carbon',
+      label: 'Dark Carbon', bg: '#0E0E0D',
       ink: '#F2EFE9', accent: '#FF4D2E', muted: '#8C877D',
       dot: 'rgba(242, 239, 233, 0.22)', line: 'rgba(242, 239, 233, 0.055)', wire: 'rgba(242, 239, 233, 0.09)',
       wave: 'rgba(242, 239, 233, 0.075)', waveAccent: 'rgba(255, 77, 46, 0.34)'
     },
     midnight: {
-      label: 'Midnight Slate',
+      label: 'Midnight Slate', bg: '#0B1220',
       ink: '#ECF2FA', accent: '#3B82F6', muted: '#7C92B3',
       dot: 'rgba(236, 242, 250, 0.22)', line: 'rgba(236, 242, 250, 0.06)', wire: 'rgba(236, 242, 250, 0.1)',
       wave: 'rgba(236, 242, 250, 0.08)', waveAccent: 'rgba(59, 130, 246, 0.38)'
     },
     forest: {
-      label: 'Forest Pine',
+      label: 'Forest Pine', bg: '#0D1713',
       ink: '#EBF2EC', accent: '#D99B26', muted: '#7E9A8B',
       dot: 'rgba(235, 242, 236, 0.22)', line: 'rgba(235, 242, 236, 0.06)', wire: 'rgba(235, 242, 236, 0.1)',
       wave: 'rgba(235, 242, 236, 0.08)', waveAccent: 'rgba(217, 155, 38, 0.38)'
     },
     sand: {
-      label: 'Warm Sand',
+      label: 'Warm Sand', bg: '#F2E7DC',
       ink: '#221814', accent: '#C2410C', muted: '#826A5E',
       dot: 'rgba(34, 24, 20, 0.2)', line: 'rgba(34, 24, 20, 0.06)', wire: 'rgba(34, 24, 20, 0.1)',
       wave: 'rgba(34, 24, 20, 0.08)', waveAccent: 'rgba(194, 65, 12, 0.32)'
@@ -221,6 +230,10 @@
   function applyTheme(next, silent) {
     var chosen = THEME_PALETTES[next] ? next : 'stone';
     document.documentElement.setAttribute('data-theme', chosen);
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme && THEME_PALETTES[chosen].bg) {
+      metaTheme.setAttribute('content', THEME_PALETTES[chosen].bg);
+    }
     try { localStorage.setItem('ts-theme', chosen); } catch (e) {}
     syncThemeSwatches(chosen);
     if (!silent) showToast(THEME_PALETTES[chosen].label + ' theme');
@@ -766,14 +779,37 @@
   /* mobile menu */
   var mobileBtn = document.getElementById('mobileMenuBtn');
   var mobileDrawer = document.getElementById('mobileDrawer');
+  var mobileBackdrop = document.getElementById('mobileDrawerBackdrop');
+  var mobileResumeBtn = document.getElementById('mobileResumeBtn');
+  var mobileWaBtn = document.getElementById('mobileWaBtn');
+
+  function setMobileMenu(open) {
+    if (!mobileBtn || !mobileDrawer) return;
+    mobileBtn.setAttribute('aria-expanded', String(open));
+    mobileDrawer.hidden = !open;
+    if (mobileBackdrop) mobileBackdrop.hidden = !open;
+    if (siteHeader) siteHeader.classList.toggle('menu-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
   if (mobileBtn && mobileDrawer) {
-    mobileBtn.addEventListener('click', function () {
-      var open = mobileBtn.getAttribute('aria-expanded') === 'true';
-      mobileBtn.setAttribute('aria-expanded', String(!open));
-      mobileDrawer.hidden = open;
-    });
+    mobileBtn.addEventListener('click', function () { sfxClick(); setMobileMenu(mobileDrawer.hidden); });
+    if (mobileBackdrop) mobileBackdrop.addEventListener('click', function () { setMobileMenu(false); });
     mobileDrawer.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () { mobileBtn.setAttribute('aria-expanded', 'false'); mobileDrawer.hidden = true; });
+      a.addEventListener('click', function () { setMobileMenu(false); });
+    });
+    if (mobileResumeBtn) {
+      mobileResumeBtn.addEventListener('click', function () { setMobileMenu(false); openResume(); });
+    }
+    if (mobileWaBtn) {
+      mobileWaBtn.addEventListener('click', function () {
+        sfxChime();
+        setMobileMenu(false);
+        window.open(buildWhatsAppUrl(), '_blank', 'noopener');
+      });
+    }
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1040 && !mobileDrawer.hidden) setMobileMenu(false);
     });
   }
 
@@ -1424,6 +1460,7 @@
       closePalette();
       closeCase();
       closeResume();
+      setMobileMenu(false);
     }
   });
 

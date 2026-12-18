@@ -2,7 +2,7 @@
 <html lang="en" data-theme="stone">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tushar Singh — Full-Stack MERN Developer</title>
   <meta name="description" content="Tushar Singh, Full-Stack MERN Developer based in Lucknow, India. Building fast, scalable web applications with MongoDB, Express.js, React.js, and Node.js.">
   <meta name="theme-color" content="#ECEAE2">
@@ -25,8 +25,11 @@
         var saved = localStorage.getItem('ts-theme');
         if (saved === 'light') saved = 'stone';
         if (saved === 'dark') saved = 'carbon';
-        if (saved && ['stone', 'carbon', 'midnight', 'forest', 'sand'].indexOf(saved) !== -1) {
+        var bgMap = { stone: '#ECEAE2', carbon: '#0E0E0D', midnight: '#0B1220', forest: '#0D1713', sand: '#F2E7DC' };
+        if (saved && bgMap[saved]) {
           document.documentElement.setAttribute('data-theme', saved);
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute('content', bgMap[saved]);
         }
       } catch (e) {}
       var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -96,21 +99,41 @@
           <button class="theme-swatch" type="button" data-set-theme="sand" title="Warm Sand" aria-label="Warm Sand theme" data-cursor="SAND"></button>
         </div>
 
-        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer">
           <span></span><span></span>
         </button>
       </div>
     </div>
 
     <div class="mobile-drawer" id="mobileDrawer" hidden>
-      <a href="#about">01 / About</a>
-      <a href="#stack">02 / Architecture &amp; Stack</a>
-      <a href="#work">03 / Interactive Work</a>
-      <a href="#background">04 / Background</a>
-      <a href="#contact">05 / Contact</a>
-      <a href="assets/Tushar_Singh_Resume.pdf" download="Tushar_Singh_Resume.pdf">Download Resume (PDF) ↓</a>
+      <nav class="mobile-drawer-nav" aria-label="Mobile navigation">
+        <a href="#about"><span>01</span><strong>About &amp; Terminal</strong><i>↗</i></a>
+        <a href="#stack"><span>02</span><strong>Architecture &amp; Stack</strong><i>↗</i></a>
+        <a href="#work"><span>03</span><strong>Interactive Work</strong><i>↗</i></a>
+        <a href="#background"><span>04</span><strong>Background</strong><i>↗</i></a>
+        <a href="#contact"><span>05</span><strong>Contact</strong><i>↗</i></a>
+      </nav>
+
+      <div class="mobile-drawer-section">
+        <span class="mobile-drawer-label">COLOR THEME (5 PALETTES)</span>
+        <div class="mobile-theme-grid" role="group" aria-label="Choose color theme">
+          <button class="mobile-theme-chip is-active" type="button" data-set-theme="stone"><i class="swatch-dot" data-dot="stone"></i><span>Stone</span></button>
+          <button class="mobile-theme-chip" type="button" data-set-theme="carbon"><i class="swatch-dot" data-dot="carbon"></i><span>Carbon</span></button>
+          <button class="mobile-theme-chip" type="button" data-set-theme="midnight"><i class="swatch-dot" data-dot="midnight"></i><span>Midnight</span></button>
+          <button class="mobile-theme-chip" type="button" data-set-theme="forest"><i class="swatch-dot" data-dot="forest"></i><span>Forest</span></button>
+          <button class="mobile-theme-chip" type="button" data-set-theme="sand"><i class="swatch-dot" data-dot="sand"></i><span>Sand</span></button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer-actions">
+        <button class="btn btn-primary btn-sm" id="mobileResumeBtn" type="button">Preview Resume</button>
+        <a class="btn btn-ghost btn-sm" href="assets/Tushar_Singh_Resume.pdf" download="Tushar_Singh_Resume.pdf">Download PDF ↓</a>
+        <button class="btn btn-ghost btn-sm mobile-sfx-btn" id="mobileSoundToggle" type="button" aria-pressed="false">SFX: Off</button>
+        <button class="btn btn-accent btn-sm" id="mobileWaBtn" type="button">WhatsApp ↗</button>
+      </div>
     </div>
   </header>
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" hidden></div>
 
   <aside class="section-rail" id="sectionRail" aria-label="Section progress">
     <a href="#hero" data-rail="hero" class="is-active"><span>00</span></a>
@@ -724,7 +747,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>&copy; <span id="footerYear">2026</span> Tushar Singh</span>
-      <span>Lucknow, India · Press <kbd>⌘K</kbd> anytime</span>
+      <span>Lucknow, India<span class="hide-sm"> · Press <kbd>⌘K</kbd> anytime</span></span>
       <a class="back-top" href="#hero" data-cursor="TOP">Back to top ↑</a>
     </div>
   </footer>
